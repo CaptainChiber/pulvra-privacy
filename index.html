@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -31,5 +32,20 @@
 <h2>7. Modifications de cette politique</h2><p>Cette politique pourra être mise à jour si les fonctionnalités ou les pratiques de traitement des données de PULVRA évoluent. Sa version en vigueur sera publiée sur cette page.</p>
 <h2>8. Contact</h2><p>Pour toute question relative à la confidentialité : <a href="mailto:pulvra.support@gmail.com">pulvra.support@gmail.com</a>.</p>
 </article><footer>© 2026 PULVRA · Privacy Policy / Politique de confidentialité</footer></main>
-<script>function setLang(lang){document.getElementById('en').classList.toggle('hidden',lang!=='en');document.getElementById('fr').classList.toggle('hidden',lang!=='fr');document.getElementById('enbtn').setAttribute('aria-pressed',String(lang==='en'));document.getElementById('frbtn').setAttribute('aria-pressed',String(lang==='fr'));document.getElementById('heading').textContent=lang==='fr'?'Politique de confidentialité':'Privacy Policy';document.getElementById('intro').textContent=lang==='fr'?'Entraînez-vous en préservant votre vie privée.':'Interval training, with privacy built in.';document.documentElement.lang=lang;}setLang(navigator.language.toLowerCase().startsWith('fr')?'fr':'en');</script>
+<script>
+function setLang(lang) {
+    document.getElementById('en').classList.toggle('hidden', lang !== 'en');
+    document.getElementById('fr').classList.toggle('hidden', lang !== 'fr');
+    document.getElementById('enbtn').setAttribute('aria-pressed', String(lang === 'en'));
+    document.getElementById('frbtn').setAttribute('aria-pressed', String(lang === 'fr'));
+    document.getElementById('heading').textContent = lang === 'fr' ? 'Politique de confidentialité' : 'Privacy Policy';
+    document.getElementById('intro').textContent = lang === 'fr' ? 'Entraînez-vous en préservant votre vie privée.' : 'Interval training, with privacy built in.';
+    document.documentElement.lang = lang;
+}
+
+const requestedLang = new URLSearchParams(window.location.search).get('lang');
+const browserLang = navigator.language.toLowerCase().startsWith('fr') ? 'fr' : 'en';
+
+setLang(requestedLang === 'fr' || requestedLang === 'en' ? requestedLang : browserLang);
+</script>
 </body></html>
